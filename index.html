@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica: Objetos en JavaScript</title>
+  <style>
+    body { font-family: sans-serif; margin: 1.5rem; }
+    #navbar { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+    #navbar button { padding: .5rem .8rem; cursor: pointer; }
+    #navbar button.activo { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Práctica: Objetos en JavaScript</h1>
+  <nav id="navbar" aria-label="Ejercicios"></nav>
+  <p>Abre la consola del navegador (F12) para ver el resultado de cada ejercicio.</p>
+
+  <script>
+    const ejercicios = [
+      { id: 1, nombre: "Creación y acceso", src: "script1.js" },
+      { id: 2, nombre: "forEach", src: "script2.js" },
+      { id: 3, nombre: "Referencias", src: "script3.js" },
+      { id: 4, nombre: "Constructor", src: "script4.js" },
+      { id: 5, nombre: "Symbol", src: "script5.js" },
+      { id: 6, nombre: "toString", src: "script6.js" },
+      { id: 7, nombre: "Herencia", src: "script7.js" },
+      { id: 8, nombre: "Encapsulación", src: "script8.js" }
+    ];
+
+    function mostrarEjercicio(ejercicio) {
+      // Limpiar la consola cada vez que se cambia o recarga un ejercicio
+      console.clear();
+      console.log(`=== ${ejercicio.id}. ${ejercicio.nombre} ===`);
+
+      document.querySelectorAll("#navbar button").forEach((btn) => {
+        btn.classList.toggle("activo", Number(btn.dataset.id) === ejercicio.id);
+      });
+
+      const anterior = document.getElementById("ejercicio-activo");
+      if (anterior) anterior.remove();
+
+      const script = document.createElement("script");
+      script.id = "ejercicio-activo";
+      script.src = ejercicio.src + "?t=" + Date.now();
+      document.body.appendChild(script);
+    }
+
+    const navbar = document.getElementById("navbar");
+    ejercicios.forEach((ej) => {
+      const boton = document.createElement("button");
+      boton.dataset.id = ej.id;
+      boton.textContent = `${ej.id}. ${ej.nombre}`;
+      boton.addEventListener("click", () => mostrarEjercicio(ej));
+      navbar.appendChild(boton);
+    });
+
+    mostrarEjercicio(ejercicios[0]);
+  </script>
+</body>
+</html>
